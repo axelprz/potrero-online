@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: potrero_db
+    environment:
+      POSTGRES_USER: potrero_user
+      POSTGRES_PASSWORD: potrero_password
+      POSTGRES_DB: potrero_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
