@@ -1,0 +1,28 @@
+<main class="app-container">
+  <h1>Potrero Online</h1>
+  
+  <div class="game-wrapper">
+    <!-- CAPA HUD (Heads-Up Display) -->
+    <!-- Solo se dibuja si tenemos un estado de juego recibido desde el WebSocket -->
+    @if (gameState) {
+      <div class="hud">
+        <!-- Marcador -->
+        <div class="scoreboard">
+          <span class="score-red">{{ gameState.score.rojo }}</span>
+          <span class="score-divider">-</span>
+          <span class="score-blue">{{ gameState.score.azul }}</span>
+        </div>
+  
+        <!-- Celebración de Gol -->
+        @if (gameState.status === 'GOAL') {
+          <div class="goal-announcement">
+            <h2>¡GOL!</h2>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- MOTOR GRÁFICO (Canvas) -->
+    <canvas #gameCanvas></canvas>
+  </div>
+</main>

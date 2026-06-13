@@ -1,0 +1,95 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: #4df8ff; /* Cian neón */
+  text-shadow: 0 0 10px rgba(77, 248, 255, 0.3);
+  margin-bottom: 20px;
+}
+
+canvas {
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 
+              0 0 20px rgba(77, 248, 255, 0.1);
+}
+
+.game-wrapper {
+  position: relative; /* Clave para que el HUD flote encima */
+  display: inline-block;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(77, 248, 255, 0.1);
+}
+
+canvas {
+  display: block; /* Elimina márgenes fantasma */
+  border-radius: 8px;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Evita que el HUD bloquee los clicks al canvas */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scoreboard {
+  margin-top: 20px;
+  background: rgba(15, 17, 21, 0.85);
+  border: 1px solid rgba(77, 248, 255, 0.2);
+  padding: 10px 40px;
+  border-radius: 30px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  gap: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.score-red { color: #ff1a1a; text-shadow: 0 0 10px rgba(255, 26, 26, 0.5); }
+.score-blue { color: #00b8ff; text-shadow: 0 0 10px rgba(0, 184, 255, 0.5); }
+.score-divider { color: #ffffff; opacity: 0.5; }
+
+.goal-announcement {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.goal-announcement h2 {
+  font-size: 8rem;
+  margin: 0;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+               0 0 40px rgba(77, 248, 255, 0.6);
+}
+
+@keyframes popIn {
+  0% { transform: translateY(-50%) scale(0.5); opacity: 0; }
+  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10; /* <-- CLAVE: Forzamos a que esté por encima del Canvas */
+}
